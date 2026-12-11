@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khalil Bibi — Projects</title>
-<meta name="description" content="Portfolio of Khalil Bibi: spiking neural networks, AI for healthcare, satellite imaging, data challenges and quantitative finance.">
+<meta name="description" content="Portfolio of Khalil Bibi: machine learning research on spiking neural networks, machine unlearning, satellite and medical imaging.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -23,10 +23,8 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background-color: var(--c1);
-  background-image: repeating-conic-gradient(rgba(20, 26, 17, 0.045) 0 25%, transparent 0 50%);
-  background-size: 6px 6px;
   color: var(--c4);
-  font: 16px/1.65 "IBM Plex Mono", ui-monospace, monospace;
+  font: 16px/1.7 "IBM Plex Mono", ui-monospace, monospace;
   -webkit-font-smoothing: antialiased;
 }
 ::selection { background: var(--c4); color: var(--c0); }
@@ -49,7 +47,7 @@ nav { padding: 20px 0 0; }
 nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { font-weight: 700; font-size: 21px; text-decoration: none; }
 .logo::before { content: "■"; margin-right: 8px; color: var(--c3); }
-.nav-links { display: flex; gap: 20px; font-size: 15px; }
+.nav-links { display: flex; gap: 20px; font-size: 15px; flex-wrap: wrap; }
 .nav-links a { text-decoration: none; }
 .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
@@ -129,8 +127,8 @@ h2::before { content: "» "; color: var(--c3); }
   background: var(--c0);
   border: var(--px) solid var(--c4);
   box-shadow: 8px 8px 0 var(--c3);
-  padding: 20px 22px;
-  display: flex; flex-direction: column; gap: 10px;
+  padding: 24px 26px;
+  display: flex; flex-direction: column; gap: 14px;
   transition: transform .08s steps(2), box-shadow .08s steps(2);
 }
 .card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--c3); }
@@ -140,8 +138,8 @@ h2::before { content: "» "; color: var(--c3); }
 .kind::before { content: "▶ "; }
 .vis { font-size: 13px; color: var(--c3); }
 .card h3 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 700; }
-.card p { margin: 0; color: var(--c4); }
-.highlight { background: var(--c4); color: var(--c0); padding: 10px 14px; }
+.card p { margin: 0; color: var(--c4); font-size: 15px; line-height: 1.75; }
+.highlight { background: var(--c1); color: var(--c4); border-left: 6px solid var(--c4); padding: 10px 14px; font-size: 15px; font-weight: 600; }
 .highlight::before { content: "★ "; }
 .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
 .tags span { font-size: 12.5px; border: 2px solid var(--c4); padding: 1px 8px; background: var(--c1); }
@@ -149,6 +147,48 @@ h2::before { content: "» "; color: var(--c3); }
 .card a.link::before { content: "▸ "; }
 .card a.link:hover { background: var(--c4); color: var(--c0); }
 .card[hidden] { display: none; }
+.card p.status { font-size: 13px; color: var(--c3); border: 2px dashed var(--c3); padding: 4px 10px; align-self: flex-start; }
+/* Category tiles */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 8px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+.tile {
+  display: flex; flex-direction: column; text-decoration: none; color: var(--c4);
+  background: var(--c0); border: var(--px) solid var(--c4); box-shadow: 8px 8px 0 var(--c3);
+  transition: transform .08s steps(2), box-shadow .08s steps(2);
+}
+.tile:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--c3); }
+.tile:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--c3); }
+.tile .thumb { height: 150px; background: var(--c1); border-bottom: var(--px) solid var(--c4); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tile .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.tile .thumb svg { width: 86%; height: 86%; }
+.tile-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.tile h3 { margin: 0; font: 700 22px "Pixelify Sans", "IBM Plex Mono", monospace; }
+.tile p { margin: 0; font-size: 14px; line-height: 1.6; }
+.tile-foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 13px; color: var(--c3); padding-top: 6px; }
+.tile-foot b { color: var(--c4); }
+.cat { scroll-margin-top: 12px; }
+.js .cat { display: none; }
+.js .cat.open { display: block; }
+.tile.active { transform: translate(var(--px), var(--px)); box-shadow: 2px 2px 0 var(--c3); }
+.tile.active .tile-body { background: var(--c4); color: var(--c0); }
+.tile.active .tile-foot, .tile.active .tile-foot b { color: var(--c0); }
+.back { font-size: 13px; margin-left: 8px; color: var(--c3); }
+/* Card photos and schemas */
+.media { margin: -24px -26px 6px; border-bottom: var(--px) solid var(--c4); background: var(--c1); }
+.media img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.card.featured .media img { height: 280px; }
+.media-svg { padding: 6px 8px; background: #e4e9d4; }
+.media-svg svg { display: block; width: 100%; height: auto; max-height: 230px; margin: 0 auto; }
+.more { margin-top: 32px; }
+.more summary {
+  cursor: pointer; display: inline-block;
+  font: 600 16px "Pixelify Sans", "IBM Plex Mono", monospace;
+  background: var(--c0); border: 3px solid var(--c4); box-shadow: var(--px) var(--px) 0 var(--c4);
+  padding: 8px 16px;
+}
+.more summary:hover { background: var(--c1); }
+.more[open] summary { margin-bottom: 28px; }
+.more-grid .card { box-shadow: 5px 5px 0 var(--c3); }
 
 /* Contact + herbe + personnage */
 footer { padding: 0; }
@@ -210,12 +250,15 @@ footer h2 { margin-bottom: 8px; }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 
 <nav>
   <div class="wrap">
     <a class="logo" href="#">Khalil Bibi</a>
     <div class="nav-links">
-      <a href="#projects">Projects</a>
+      <a href="#ml">ML &amp; Agents</a>
+      <a href="#robotics">Robotics &amp; Planning</a>
+      <a href="#infra">Software &amp; Infra</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -227,11 +270,12 @@ footer h2 { margin-bottom: 8px; }
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <h1>Hi, I'm Khalil Bibi.</h1>
       <p>Engineering student at <strong>CentraleSupélec</strong>, back from an exchange semester at <strong>Politecnico di Torino</strong>.</p>
-      <p>I work on applied machine learning: model compression for edge devices (spiking neural networks, SAM, DINOv2), satellite and medical imaging.<!-- Incoming Software Development Engineer intern at <strong>Amazon</strong> (Dublin, 2027).--></p>
+      <p>I work on <strong>machine learning</strong>: model compression for edge devices (spiking neural networks, SAM, DINOv2), machine unlearning, satellite and medical imaging.</p>
+      <p>Incoming Software Development Engineer intern at <strong>Amazon Web Services</strong> (DynamoDB, Dublin, 2027).</p>
       <span class="next" aria-hidden="true">▼</span>
     </div>
     <ul class="cv">
-      <!-- <li><img class="org org-aws" src="files/logos/aws.png?v=2" alt="AWS" width="104" height="48"><span>Jan–May 2027</span>Amazon · Software Development Engineer Intern, Dublin</li> -->
+      <li><img class="org org-aws" src="files/logos/aws.png?v=2" alt="AWS" width="104" height="48"><span>Jan–May 2027</span>Amazon Web Services · Software Development Engineer Intern, DynamoDB, Dublin (incoming)</li>
       <li><img class="org org-pdl" src="files/logos/pdl.png?v=4" alt="Paris Digital Lab" width="104" height="48"><span>Sep–Dec 2026</span>Paris Digital Lab · Machine Learning &amp; Software Engineer</li>
       <li><div class="org org-indep" role="img" aria-label="Independent research"><svg viewBox="0 0 12 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="1" height="1" fill="#f1f4e6"/><rect x="7" y="1" width="1" height="1" fill="#f1f4e6"/><rect x="0" y="2" width="1" height="1" fill="#8a9871"/><rect x="1" y="2" width="1" height="1" fill="#8a9871"/><rect x="2" y="2" width="1" height="1" fill="#8a9871"/><rect x="3" y="2" width="1" height="1" fill="#8a9871"/><rect x="5" y="2" width="1" height="1" fill="#f1f4e6"/><rect x="6" y="2" width="1" height="1" fill="#f1f4e6"/><rect x="8" y="2" width="1" height="1" fill="#8a9871"/><rect x="9" y="2" width="1" height="1" fill="#8a9871"/><rect x="10" y="2" width="1" height="1" fill="#8a9871"/><rect x="11" y="2" width="1" height="1" fill="#8a9871"/><rect x="0" y="3" width="1" height="1" fill="#8a9871"/><rect x="1" y="3" width="1" height="1" fill="#f1f4e6"/><rect x="2" y="3" width="1" height="1" fill="#8a9871"/><rect x="3" y="3" width="1" height="1" fill="#f1f4e6"/><rect x="5" y="3" width="1" height="1" fill="#f1f4e6"/><rect x="6" y="3" width="1" height="1" fill="#f1f4e6"/><rect x="8" y="3" width="1" height="1" fill="#8a9871"/><rect x="9" y="3" width="1" height="1" fill="#f1f4e6"/><rect x="10" y="3" width="1" height="1" fill="#8a9871"/><rect x="11" y="3" width="1" height="1" fill="#f1f4e6"/><rect x="0" y="4" width="1" height="1" fill="#8a9871"/><rect x="1" y="4" width="1" height="1" fill="#8a9871"/><rect x="2" y="4" width="1" height="1" fill="#8a9871"/><rect x="3" y="4" width="1" height="1" fill="#8a9871"/><rect x="4" y="4" width="1" height="1" fill="#f1f4e6"/><rect x="5" y="4" width="1" height="1" fill="#f1f4e6"/><rect x="6" y="4" width="1" height="1" fill="#f1f4e6"/><rect x="7" y="4" width="1" height="1" fill="#f1f4e6"/><rect x="8" y="4" width="1" height="1" fill="#8a9871"/><rect x="9" y="4" width="1" height="1" fill="#8a9871"/><rect x="10" y="4" width="1" height="1" fill="#8a9871"/><rect x="11" y="4" width="1" height="1" fill="#8a9871"/><rect x="0" y="5" width="1" height="1" fill="#8a9871"/><rect x="1" y="5" width="1" height="1" fill="#f1f4e6"/><rect x="2" y="5" width="1" height="1" fill="#8a9871"/><rect x="3" y="5" width="1" height="1" fill="#f1f4e6"/><rect x="5" y="5" width="1" height="1" fill="#f1f4e6"/><rect x="6" y="5" width="1" height="1" fill="#f1f4e6"/><rect x="8" y="5" width="1" height="1" fill="#8a9871"/><rect x="9" y="5" width="1" height="1" fill="#f1f4e6"/><rect x="10" y="5" width="1" height="1" fill="#8a9871"/><rect x="11" y="5" width="1" height="1" fill="#f1f4e6"/><rect x="0" y="6" width="1" height="1" fill="#8a9871"/><rect x="1" y="6" width="1" height="1" fill="#8a9871"/><rect x="2" y="6" width="1" height="1" fill="#8a9871"/><rect x="3" y="6" width="1" height="1" fill="#8a9871"/><rect x="5" y="6" width="1" height="1" fill="#f1f4e6"/><rect x="6" y="6" width="1" height="1" fill="#f1f4e6"/><rect x="8" y="6" width="1" height="1" fill="#8a9871"/><rect x="9" y="6" width="1" height="1" fill="#8a9871"/><rect x="10" y="6" width="1" height="1" fill="#8a9871"/><rect x="11" y="6" width="1" height="1" fill="#8a9871"/><rect x="5" y="7" width="1" height="1" fill="#f1f4e6"/><rect x="6" y="7" width="1" height="1" fill="#f1f4e6"/></svg><b>Independent<br>research</b></div><span>Sep 2026–now</span>Independent research project on satellite imaging, in collaboration with Prof. Diego Valsesia (Politecnico di Torino)</li>
       <li><img class="org" src="files/logos/polito.png?v=2" alt="Politecnico di Torino" width="104" height="48"><span>Feb–Jul 2026</span>Politecnico di Torino · Exchange semester (machine learning, computer vision, deep learning)</li>
@@ -246,23 +290,36 @@ footer h2 { margin-bottom: 8px; }
   </div>
 </header>
 
-<section id="projects">
+<section id="explore">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="section-sub">A selection of research, coursework, hackathons and data challenges.</p>
-
-    <div class="filters" role="group" aria-label="Filter projects">
-      <button data-f="all" aria-pressed="true">All</button>
-      <button data-f="research" aria-pressed="false">Research</button>
-      <button data-f="coursework" aria-pressed="false">Coursework</button>
-      <button data-f="health" aria-pressed="false">Healthcare</button>
-      <button data-f="hackathon" aria-pressed="false">Hackathons</button>
-      <button data-f="software" aria-pressed="false">Software &amp; systems</button>
+    <p class="section-sub">Mostly machine learning: research, course projects and data challenges. Pick a category.</p>
+    <div class="tiles">
+      <a class="tile" href="#ml">
+        <div class="thumb"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1="30" y1="20" x2="100" y2="20" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="20" x2="100" y2="43" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="20" x2="100" y2="66" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="20" x2="100" y2="89" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="43" x2="100" y2="20" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="43" x2="100" y2="43" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="43" x2="100" y2="66" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="43" x2="100" y2="89" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="66" x2="100" y2="20" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="66" x2="100" y2="43" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="66" x2="100" y2="66" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="66" x2="100" y2="89" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="89" x2="100" y2="20" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="89" x2="100" y2="43" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="89" x2="100" y2="66" stroke="#66734f" stroke-width="1.5"/><line x1="30" y1="89" x2="100" y2="89" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="20" x2="170" y2="20" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="20" x2="170" y2="43" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="20" x2="170" y2="66" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="20" x2="170" y2="89" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="43" x2="170" y2="20" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="43" x2="170" y2="43" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="43" x2="170" y2="66" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="43" x2="170" y2="89" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="66" x2="170" y2="20" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="66" x2="170" y2="43" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="66" x2="170" y2="66" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="66" x2="170" y2="89" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="89" x2="170" y2="20" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="89" x2="170" y2="43" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="89" x2="170" y2="66" stroke="#66734f" stroke-width="1.5"/><line x1="100" y1="89" x2="170" y2="89" stroke="#66734f" stroke-width="1.5"/><circle cx="30" cy="20" r="8" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="30" cy="43" r="8" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="30" cy="66" r="8" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="30" cy="89" r="8" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="100" cy="20" r="8" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="100" cy="43" r="8" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="100" cy="66" r="8" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="100" cy="89" r="8" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="170" cy="20" r="8" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="170" cy="43" r="8" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="170" cy="66" r="8" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="170" cy="89" r="8" fill="#10150d" stroke="#10150d" stroke-width="2"/></svg></div>
+        <div class="tile-body"><h3>ML &amp; AI Agents</h3><p>Spiking ViTs, machine unlearning, segmentation, multi-agent LLMs, healthcare.</p><span class="tile-foot">10 projects <b>Explore ↓</b></span></div>
+      </a>
+      <a class="tile" href="#robotics">
+        <div class="thumb"><svg viewBox="0 0 200 110" aria-hidden="true"><line x1="10" y1="103" x2="190" y2="103" stroke="#66734f" stroke-width="2"/><rect x="34" y="90" width="40" height="12" fill="#10150d"/><line x1="54" y1="88" x2="72" y2="38" stroke="#33402a" stroke-width="7" stroke-linecap="square"/><line x1="72" y1="38" x2="132" y2="28" stroke="#33402a" stroke-width="7" stroke-linecap="square"/><line x1="132" y1="28" x2="150" y2="62" stroke="#33402a" stroke-width="7" stroke-linecap="square"/><circle cx="54" cy="86" r="8" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="72" cy="38" r="8" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="132" cy="28" r="8" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="150" cy="62" r="8" fill="#10150d" stroke="#10150d" stroke-width="2"/><line x1="141" y1="68" x2="141" y2="80" stroke="#10150d" stroke-width="3"/><line x1="159" y1="68" x2="159" y2="80" stroke="#10150d" stroke-width="3"/><line x1="141" y1="68" x2="159" y2="68" stroke="#10150d" stroke-width="3"/><rect x="141" y="84" width="18" height="12" fill="#10150d"/><rect x="143" y="96" width="2" height="5" fill="#66734f"/><rect x="148" y="96" width="2" height="5" fill="#66734f"/><rect x="153" y="96" width="2" height="5" fill="#66734f"/><path d="M84 62 Q110 80 132 88" fill="none" stroke="#66734f" stroke-width="2" stroke-dasharray="4 3"/></svg></div>
+        <div class="tile-body"><h3>Robotics &amp; Planning</h3><p>A companion robot with an empathetic chatbot, a pick-and-place chip sorter, and path planning under uncertainty.</p><span class="tile-foot">3 projects <b>Explore ↓</b></span></div>
+      </a>
+      <a class="tile" href="#infra">
+        <div class="thumb"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="14" y="18" width="50" height="76" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><rect x="22" y="30" width="34" height="16" fill="#10150d"/><rect x="22" y="52" width="34" height="16" fill="#10150d"/><rect x="22" y="74" width="34" height="10" fill="#66734f"/><rect x="76" y="18" width="50" height="76" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><rect x="84" y="30" width="34" height="16" fill="#10150d"/><rect x="84" y="52" width="34" height="16" fill="#10150d"/><rect x="84" y="74" width="34" height="10" fill="#66734f"/><rect x="138" y="18" width="50" height="76" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><rect x="146" y="30" width="34" height="16" fill="#10150d"/><rect x="146" y="52" width="34" height="16" fill="#10150d"/><rect x="146" y="74" width="34" height="10" fill="#66734f"/></svg></div>
+        <div class="tile-body"><h3>Software &amp; Infra</h3><p>A distributed URL shortener on Kubernetes, data pipelines, Linux networking, formal verification.</p><span class="tile-foot">7 projects <b>Explore ↓</b></span></div>
+      </a>
     </div>
+  </div>
+</section>
 
-    <div class="grid" id="grid">
+<section id="ml" class="cat">
+  <div class="wrap">
+    <div class="dash"></div>
+    <h2>ML &amp; AI Agents</h2>
+    <p class="section-sub">Research, course projects and data challenges. <a class="back" href="#explore">↑ all categories</a></p>
+    <div class="grid">
 
       <article class="card featured" data-c="research">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Layer-wise distillation from a ViT teacher into a spiking ViT student" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><text x="12" y="22" text-anchor="start" fill="#33402a" font-size="11" font-weight="600">Teacher · ViT-Tiny/16 · 5.77 mJ / image</text><text x="12" y="158" text-anchor="start" fill="#33402a" font-size="11" font-weight="600">Student · spiking ViT, 4 time steps · 0.56 mJ / image</text><rect x="16" y="34" width="64" height="34" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="48.0" y="54.7" text-anchor="middle" fill="#10150d" font-size="11">block 1</text><rect x="16" y="100" width="64" height="34" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="48.0" y="120.7" text-anchor="middle" fill="#f1f4e6" font-size="11">block 1</text><line x1="48" y1="70" x2="48" y2="96" stroke="#10150d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a1)"/><rect x="25" y="135" width="3" height="6" fill="#66734f"/><rect x="36" y="137" width="3" height="4" fill="#66734f"/><rect x="47" y="135" width="3" height="6" fill="#66734f"/><rect x="58" y="137" width="3" height="4" fill="#66734f"/><rect x="69" y="135" width="3" height="6" fill="#66734f"/><rect x="96" y="34" width="64" height="34" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="128.0" y="54.7" text-anchor="middle" fill="#10150d" font-size="11">block 2</text><rect x="96" y="100" width="64" height="34" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="128.0" y="120.7" text-anchor="middle" fill="#f1f4e6" font-size="11">block 2</text><line x1="128" y1="70" x2="128" y2="96" stroke="#10150d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a1)"/><rect x="105" y="135" width="3" height="6" fill="#66734f"/><rect x="116" y="137" width="3" height="4" fill="#66734f"/><rect x="127" y="135" width="3" height="6" fill="#66734f"/><rect x="138" y="137" width="3" height="4" fill="#66734f"/><rect x="149" y="135" width="3" height="6" fill="#66734f"/><rect x="176" y="34" width="64" height="34" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="208.0" y="54.7" text-anchor="middle" fill="#10150d" font-size="11">block 3</text><rect x="176" y="100" width="64" height="34" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="208.0" y="120.7" text-anchor="middle" fill="#f1f4e6" font-size="11">block 3</text><line x1="208" y1="70" x2="208" y2="96" stroke="#10150d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a1)"/><rect x="185" y="135" width="3" height="6" fill="#66734f"/><rect x="196" y="137" width="3" height="4" fill="#66734f"/><rect x="207" y="135" width="3" height="6" fill="#66734f"/><rect x="218" y="137" width="3" height="4" fill="#66734f"/><rect x="229" y="135" width="3" height="6" fill="#66734f"/><rect x="256" y="34" width="64" height="34" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="288.0" y="54.7" text-anchor="middle" fill="#10150d" font-size="11">block 4</text><rect x="256" y="100" width="64" height="34" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="288.0" y="120.7" text-anchor="middle" fill="#f1f4e6" font-size="11">block 4</text><line x1="288" y1="70" x2="288" y2="96" stroke="#10150d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a1)"/><rect x="265" y="135" width="3" height="6" fill="#66734f"/><rect x="276" y="137" width="3" height="4" fill="#66734f"/><rect x="287" y="135" width="3" height="6" fill="#66734f"/><rect x="298" y="137" width="3" height="4" fill="#66734f"/><rect x="309" y="135" width="3" height="6" fill="#66734f"/><rect x="342" y="60" width="92" height="50" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="388.0" y="76.3" text-anchor="middle" fill="#10150d" font-size="10">layer-wise</text><text x="388.0" y="88.3" text-anchor="middle" fill="#10150d" font-size="10">distillation</text><text x="388.0" y="100.3" text-anchor="middle" fill="#10150d" font-size="10">+ fine-tune</text></svg></figure>
         <div class="card-top"><span class="kind">Personal research</span><span class="vis">Technical report + paper drafts</span></div>
         <h3>vit2snn: layer-wise distillation of a Vision Transformer into a spiking ViT</h3>
         <p>Converts a pretrained ViT-Tiny/16 into a spiking Vision Transformer (4 time steps) in two phases: the student first copies the teacher layer by layer, then is fine-tuned on the labels with a distillation loss. Trained and evaluated on Imagenette on a laptop (Apple M2), with firing-rate profiling, an analytical energy estimate, diagnostics and a three-seed ablation study.</p>
@@ -271,27 +328,21 @@ footer h2 { margin-bottom: 8px; }
         <a class="link" href="research/vit2snn.html">Interactive explainer</a>
       </article>
 
-      <article class="card" data-c="research software">
-        <div class="card-top"><span class="kind">Research · with Prof. Diego Valsesia (PoliTo)</span><span class="vis">Sep 2026–now · Public · MIT</span></div>
-        <h3>Database-Sentinel: a multispectral dataset for satellite image compression</h3>
-        <p>Independent research project with Prof. Diego Valsesia (Politecnico di Torino), building a large-scale multispectral Sentinel-2 dataset to train autoencoder models for onboard image compression. The pipeline builds a Sentinel-2 L1C time series for any point on Earth. It queries the Copernicus STAC API, filters images (clouds, coverage, quality of all 13 bands) and resamples them onto a 10 m UTM grid, logging a reason for every rejected image.</p>
-        <div class="highlight">Comes with tests, a dataset datasheet and a site-selection bias analysis (WorldStrat).</div>
-        <div class="tags"><span>Python</span><span>STAC</span><span>rasterio</span><span>Copernicus</span></div>
-        <a class="link" href="https://github.com/khalilb1929/Database-Sentinel-" target="_blank" rel="noopener">View code ↗</a>
-      </article>
-
       <article class="card" data-c="research">
-        <div class="card-top"><span class="kind">Personal research</span><span class="vis">Oct 2026 · Private code — on request</span></div>
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Concentrated forget sets make NegGrad+ unstable, stratified ones do not" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><text x="12" y="20" text-anchor="start" fill="#33402a" font-size="11" font-weight="600">Forget set: 600 images, 10 classes</text><text x="12" y="40" text-anchor="start" fill="#33402a" font-size="10">concentrated</text><rect x="12" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><rect x="27" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><rect x="42" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><rect x="57" y="46" width="12" height="22" fill="#10150d" stroke="#10150d" stroke-width="1.5"/><rect x="72" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><rect x="87" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><rect x="102" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><rect x="117" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><rect x="132" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><rect x="147" y="46" width="12" height="22" fill="#f1f4e6" stroke="#10150d" stroke-width="1.5"/><text x="12" y="106" text-anchor="start" fill="#33402a" font-size="10">stratified</text><rect x="12" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="27" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="42" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="57" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="72" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="87" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="102" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="117" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="132" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><rect x="147" y="112" width="12" height="22" fill="#66734f" stroke="#10150d" stroke-width="1.5"/><text x="12" y="84" text-anchor="start" fill="#33402a" font-size="9">all 600 in one class</text><text x="12" y="150" text-anchor="start" fill="#33402a" font-size="9">60 per class</text><line x1="166" y1="57" x2="212" y2="76" stroke="#10150d" stroke-width="2" marker-end="url(#a2)"/><line x1="166" y1="123" x2="212" y2="100" stroke="#10150d" stroke-width="2" marker-end="url(#a2)"/><rect x="216" y="70" width="86" height="36" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="259.0" y="91.7" text-anchor="middle" fill="#10150d" font-size="11">NegGrad+</text><line x1="302" y1="80" x2="326" y2="56" stroke="#10150d" stroke-width="2" marker-end="url(#a2)"/><line x1="302" y1="96" x2="326" y2="120" stroke="#10150d" stroke-width="2" marker-end="url(#a2)"/><rect x="330" y="36" width="102" height="36" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="381.0" y="57.7" text-anchor="middle" fill="#f1f4e6" font-size="11">unstable</text><rect x="330" y="104" width="102" height="36" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="381.0" y="125.7" text-anchor="middle" fill="#10150d" font-size="11">stable</text></svg></figure>
+        <div class="card-top"><span class="kind">Personal research · work in progress</span><span class="vis">Oct 2026–now · Private code — on request</span></div>
         <h3>Machine unlearning: forget-set concentration and NegGrad+ reliability in BatchNorm networks</h3>
-        <p>Personal research on approximate unlearning, mostly with a BatchNorm CNN on Fashion-MNIST, run on Colab A100. The question: at a fixed forget-set size (600 images), does concentrating the forgotten examples in one class, rather than spreading them across classes, change how NegGrad+ behaves? It grew from an unexpected failure into a series of pre-specified studies, each with its protocol, power simulation, calibration and analysis committed before the run.</p>
-        <div class="highlight">Concentrated forget sets made NegGrad+ unstable where stratified sets of the same size never did, and its early forget loss depended on concentration beyond what class composition predicts (−0.246 decade per bit of label entropy, 10 seeds, 68 compositions). A bundled BatchNorm intervention cut the retained-utility penalty by 13.7 points, and per-condition tuning brought it down to about 1 point, but mostly by acting more weakly: for 7 of 10 classes no stable setting reached the retrained model's forgetting strength. These are optimization findings only: no erasure or privacy claim.</div>
+        <p>Approximate unlearning with a BatchNorm CNN on Fashion-MNIST (Colab A100). The question: at a fixed forget-set size (600 images), does concentrating the forgotten examples in one class change how NegGrad+ behaves? Each study's protocol and analysis were committed before the run.</p>
+        <div class="highlight">Concentrated forget sets made NegGrad+ unstable where stratified sets of the same size never did. A BatchNorm intervention cut the retained-utility penalty by 13.7 points. Optimization findings only: no erasure or privacy claim.</div>
         <div class="tags"><span>PyTorch</span><span>Machine unlearning</span><span>BatchNorm</span><span>Pre-registration</span><span>Statistics</span><span>LaTeX</span></div>
         <a class="link" href="research/machine-unlearning.html">Interactive explainer</a>
+        <a class="link" href="files/machine-unlearning-paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
         <a class="link" href="files/machine-unlearning-report-en.pdf" target="_blank" rel="noopener">Report (PDF)</a>
         <a class="link" href="files/machine-unlearning-rapport-fr.pdf" target="_blank" rel="noopener">Rapport en français (PDF)</a>
       </article>
 
       <article class="card" data-c="research coursework">
+        <figure class="media"><img src="files/img/road-segmentation.jpg" alt="Road scenes with their predicted segmentation maps" loading="lazy" style="object-position:center"></figure>
         <div class="card-top"><span class="kind">Politecnico di Torino · Course project</span><span class="vis">Mar–May 2026 · team of 4</span></div>
         <h3>Road scene segmentation and anomaly detection</h3>
         <p>Compared a pixel-based CNN (ERFNet) with a mask-based Transformer (EoMT, built on a self-supervised DINOv2 backbone) for semantic segmentation of road scenes and pixel-level detection of out-of-distribution objects. Fine-tuned EoMT with LoRA in its attention layers, and evaluated four post-hoc anomaly scores (MSP, Max Logit, Max Entropy, RbA) on 5 road benchmarks, with temperature-scaling calibration.</p>
@@ -300,14 +351,8 @@ footer h2 { margin-bottom: 8px; }
         <a class="link" href="files/road-scene-anomaly-segmentation-report.pdf" target="_blank" rel="noopener">Report (PDF)</a>
       </article>
 
-      <article class="card" data-c="coursework software">
-        <div class="card-top"><span class="kind">Politecnico di Torino · Mobile &amp; Sensor Networks</span><span class="vis">Spring 2026 · labs</span></div>
-        <h3>Linux network labs: Wi-Fi, Bluetooth, TCP/UDP and Kubernetes</h3>
-        <p>Hands-on labs on Linux. Scanned Wi-Fi and Bluetooth surroundings from the command line (ip, iw, traceroute, bluez) and wrote Python scripts to parse the logs and track signal quality per access point and channel. Captured 802.11 traffic in monitor mode with Wireshark and tshark and exported trace fields for analysis. Ran TCP and UDP exchanges between two hosts and deployed services on a Kubernetes cluster of remote CrownLabs virtual machines over SSH.</p>
-        <div class="highlight">Read real failures in the traces: resets on a closed port, packet loss, duplicate ACKs, out-of-order segments and retransmissions; then stress-tested a pod before and after capping its CPU.</div>
-        <div class="tags"><span>Linux</span><span>Wireshark</span><span>tshark</span><span>TCP/UDP</span><span>Kubernetes</span><span>Python</span></div>
-      </article>
       <article class="card" data-c="hackathon">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Multi-agent debate: personas debate a question, answers pooled into a probability" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><rect x="8" y="64" width="70" height="40" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="43.0" y="81.2" text-anchor="middle" fill="#10150d" font-size="11">yes/no</text><text x="43.0" y="94.2" text-anchor="middle" fill="#10150d" font-size="11">question</text><line x1="78" y1="84" x2="96" y2="84" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><rect x="100" y="64" width="78" height="40" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="139.0" y="81.2" text-anchor="middle" fill="#10150d" font-size="11">fact sheet</text><text x="139.0" y="94.2" text-anchor="middle" fill="#10150d" font-size="11">(web search)</text><line x1="178" y1="84" x2="196" y2="84" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><circle cx="254.0" cy="42.0" r="12" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="286.8" cy="57.8" r="12" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="294.9" cy="93.3" r="12" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="272.2" cy="121.8" r="12" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="235.8" cy="121.8" r="12" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><circle cx="213.1" cy="93.3" r="12" fill="#10150d" stroke="#10150d" stroke-width="2"/><circle cx="221.2" cy="57.8" r="12" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="254" y="156" text-anchor="middle" fill="#33402a" font-size="11">6-8 personas · 2 rounds</text><text x="254" y="89" text-anchor="middle" fill="#10150d" font-size="13">⇄</text><line x1="312" y1="84" x2="330" y2="84" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><rect x="334" y="58" width="98" height="52" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="383.0" y="75.3" text-anchor="middle" fill="#f1f4e6" font-size="10">pooled</text><text x="383.0" y="87.3" text-anchor="middle" fill="#f1f4e6" font-size="10">probability</text><text x="383.0" y="99.3" text-anchor="middle" fill="#f1f4e6" font-size="10">+ bootstrap CI</text></svg></figure>
         <div class="card-top"><span class="kind">AMD × Lablab.ai hackathon</span><span class="vis">Private code — on request</span></div>
         <h3>PolyM.AI.rket: multi-agent debate for forecasting</h3>
         <p>Given a yes/no question, the system builds a fact sheet through web search, generates 6 to 8 personas that debate over two rounds, then pools their answers into a calibrated probability (log pooling, bootstrap confidence interval). Includes a "business" mode with CEO / CFO personas.</p>
@@ -316,6 +361,7 @@ footer h2 { margin-bottom: 8px; }
       </article>
 
       <article class="card" data-c="hackathon health">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Transformer over feature tokens with a MISSING token and two time encodings" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><text x="12" y="20" font-weight="600" fill="#33402a">One token per feature, per visit</text><rect x="12" y="34" width="58.5" height="26" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="41.25" y="50.3" text-anchor="middle" fill="#f1f4e6" font-size="10">[CLS]</text><rect x="76.5" y="34" width="45.5" height="26" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="99.25" y="50.3" text-anchor="middle" fill="#10150d" font-size="10">age</text><rect x="128.0" y="34" width="58.5" height="26" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="157.25" y="50.3" text-anchor="middle" fill="#10150d" font-size="10">UPDRS</text><rect x="192.5" y="34" width="84.5" height="26" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="234.75" y="50.3" text-anchor="middle" fill="#10150d" font-size="10">[MISSING]</text><rect x="283.0" y="34" width="52.0" height="26" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="309.0" y="50.3" text-anchor="middle" fill="#10150d" font-size="10">dose</text><rect x="341.0" y="34" width="32.5" height="26" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="357.25" y="50.3" text-anchor="middle" fill="#10150d" font-size="10">…</text><text x="12" y="80" fill="#33402a" font-size="10">+ time since diagnosis  + time since medication</text><line x1="220" y1="88" x2="220" y2="104" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><rect x="110" y="106" width="220" height="30" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="220.0" y="124.7" text-anchor="middle" fill="#10150d" font-size="11">Transformer encoder</text><line x1="330" y1="121" x2="352" y2="121" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><rect x="356" y="104" width="76" height="34" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="394.0" y="118.2" text-anchor="middle" fill="#f1f4e6" font-size="11">motor</text><text x="394.0" y="131.2" text-anchor="middle" fill="#f1f4e6" font-size="11">score</text></svg></figure>
         <div class="card-top"><span class="kind">Paris Brain Institute × ENS</span><span class="vis">Private code — on request</span></div>
         <h3>Predicting motor scores of Parkinson's patients</h3>
         <p>Custom Transformer for irregular longitudinal visits: each feature is a token, missing values get their own [MISSING] token, and two time encodings are used (time since diagnosis, time since medication intake). A [CLS] token feeds a regression head.</p>
@@ -323,6 +369,7 @@ footer h2 { margin-bottom: 8px; }
       </article>
 
       <article class="card" data-c="hackathon health">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Survival curves separated by predicted risk group, C-index 0.705" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><text x="12" y="20" text-anchor="start" fill="#33402a" font-size="11" font-weight="600">Overall survival by predicted risk</text><line x1="40" y1="30" x2="40" y2="140" stroke="#10150d" stroke-width="2"/><line x1="40" y1="140" x2="300" y2="140" stroke="#10150d" stroke-width="2"/><text x="34" y="36" text-anchor="end" fill="#33402a" font-size="9">1</text><text x="34" y="142" text-anchor="end" fill="#33402a" font-size="9">0</text><text x="300" y="156" text-anchor="end" fill="#33402a" font-size="9">time</text><polyline points="40,34 90,34 90,44 150,44 150,52 220,52 220,60 300,60" fill="none" stroke="#66734f" stroke-width="3"/><polyline points="40,34 70,34 70,62 110,62 110,88 160,88 160,108 230,108 230,122 300,122" fill="none" stroke="#10150d" stroke-width="3"/><text x="244" y="74" text-anchor="start" fill="#33402a" font-size="10">low risk</text><text x="244" y="116" text-anchor="start" fill="#33402a" font-size="10">high risk</text><rect x="318" y="46" width="114" height="72" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="375.0" y="73.3" text-anchor="middle" fill="#f1f4e6" font-size="10">IPCW C-index</text><text x="375.0" y="85.3" text-anchor="middle" fill="#f1f4e6" font-size="10">0.705</text><text x="375.0" y="97.3" text-anchor="middle" fill="#f1f4e6" font-size="10">baseline 0.666</text></svg></figure>
         <div class="card-top"><span class="kind">QRT × Gustave Roussy challenge</span><span class="vis">Private code — on request</span></div>
         <h3>Leukemia risk prediction</h3>
         <p>Predicting overall survival of myeloid leukemia patients from clinical and molecular data (3,300 patients). Comparison of survival models: Random Survival Forest, XGBoost, CatBoost and a neural network.</p>
@@ -331,12 +378,28 @@ footer h2 { margin-bottom: 8px; }
       </article>
 
       <article class="card" data-c="hackathon health">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="CT slice and three prior maps feed a U-Net that outputs an organ mask, compared with MedSAM plus LoRA" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="a4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><text x="12" y="20" text-anchor="start" fill="#33402a" font-size="11" font-weight="600">Partially annotated CT slices</text><rect x="12" y="32" width="24" height="24" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="42" y="48" text-anchor="start" fill="#33402a" font-size="10">CT slice</text><rect x="12" y="62" width="24" height="24" fill="#66734f" stroke="#10150d" stroke-width="2"/><text x="42" y="78" text-anchor="start" fill="#33402a" font-size="10">intensity</text><rect x="12" y="92" width="24" height="24" fill="#66734f" stroke="#10150d" stroke-width="2"/><text x="42" y="108" text-anchor="start" fill="#33402a" font-size="10">edges</text><rect x="12" y="122" width="24" height="24" fill="#66734f" stroke="#10150d" stroke-width="2"/><text x="42" y="138" text-anchor="start" fill="#33402a" font-size="10">texture</text><line x1="110" y1="84" x2="130" y2="84" stroke="#10150d" stroke-width="2" marker-end="url(#a4)"/><polyline points="136,40 156,40 170,110 196,110 210,40 230,40" fill="none" stroke="#10150d" stroke-width="7" stroke-linejoin="miter"/><line x1="160" y1="58" x2="206" y2="58" stroke="#66734f" stroke-width="2" stroke-dasharray="4 3"/><line x1="166" y1="84" x2="200" y2="84" stroke="#66734f" stroke-width="2" stroke-dasharray="4 3"/><text x="183" y="130" text-anchor="middle" fill="#33402a" font-size="10">U-Net + priors</text><text x="183" y="143" text-anchor="middle" fill="#33402a" font-size="9">Dice + Focal</text><line x1="236" y1="76" x2="258" y2="76" stroke="#10150d" stroke-width="2" marker-end="url(#a4)"/><rect x="262" y="52" width="48" height="48" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><path d="M272 66 q10 -10 22 0 q8 12 -4 22 q-14 6 -18 -22z" fill="#10150d"/><text x="286" y="116" text-anchor="middle" fill="#33402a" font-size="10">mask</text><text x="376" y="70" text-anchor="middle" fill="#10150d" font-size="12" font-weight="600">vs</text><rect x="336" y="82" width="96" height="40" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="384.0" y="99.2" text-anchor="middle" fill="#f1f4e6" font-size="11">MedSAM</text><text x="384.0" y="112.2" text-anchor="middle" fill="#f1f4e6" font-size="11">+ LoRA</text></svg></figure>
         <div class="card-top"><span class="kind">Raidium × ENS Challenge Data</span><span class="vis">Public · MIT</span></div>
         <h3>Organ segmentation on CT scans</h3>
-        <p>Segmentation of anatomical structures in CT scans with only partial annotations. Compared a Prior-Enhanced U-Net, which receives each CT slice together with three prior maps (intensity, edges, texture) and is trained with Dice + Focal loss, with MedSAM fine-tuned via LoRA. To benchmark encoders, we kept one simple segmentation network and swapped its encoder between five ImageNet-pretrained CNNs (ResNet50, DenseNet201, EfficientNet-B0, MobileNetV3, VGG16): each variant was first trained with its encoder frozen (only the segmentation head learns), then its last two blocks were unfrozen for fine-tuning at a lower learning rate, and all five were compared by mean IoU on the same validation set.</p>
+        <p>Segmentation of anatomical structures in CT scans with only partial annotations. Compared a Prior-Enhanced U-Net (each slice plus intensity, edge and texture prior maps, Dice + Focal loss) with MedSAM fine-tuned via LoRA, and benchmarked five ImageNet-pretrained encoders (ResNet50, DenseNet201, EfficientNet-B0, MobileNetV3, VGG16) in the same network by mean IoU.</p>
         <div class="tags"><span>PyTorch</span><span>U-Net</span><span>MedSAM</span><span>LoRA</span><span>Transfer learning</span></div>
         <a class="link" href="https://github.com/khalilb1929/Raidium-x-ENS-Paris-Saclay-Hackathon" target="_blank" rel="noopener">View code ↗</a>
       </article>
+
+      <article class="card featured" data-c="coursework">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="BTC price leads ETH price; the signal is significant but loses money after fees" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="a5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><text x="12" y="20" text-anchor="start" fill="#33402a" font-size="11" font-weight="600">Does BTC lead ETH?</text><polyline points="20,70 60,64 90,80 120,50 150,58 190,40 220,52 250,36" fill="none" stroke="#10150d" stroke-width="3"/><polyline points="38,130 78,124 108,140 138,110 168,118 208,100 238,112 268,96" fill="none" stroke="#66734f" stroke-width="3"/><text x="262" y="40" text-anchor="start" fill="#10150d" font-size="10" font-weight="600">BTC</text><text x="280" y="100" text-anchor="start" fill="#33402a" font-size="10" font-weight="600">ETH</text><line x1="120" y1="56" x2="136" y2="106" stroke="#10150d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a5)"/><text x="132" y="82" text-anchor="start" fill="#33402a" font-size="9">lag</text><rect x="318" y="30" width="114" height="46" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="375.0" y="50.3" text-anchor="middle" fill="#10150d" font-size="10">signal:</text><text x="375.0" y="62.3" text-anchor="middle" fill="#10150d" font-size="10">significant</text><rect x="318" y="90" width="114" height="56" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="375.0" y="115.3" text-anchor="middle" fill="#f1f4e6" font-size="10">after fees</text><text x="375.0" y="127.3" text-anchor="middle" fill="#f1f4e6" font-size="10">+4.8% → −88.6%</text></svg></figure>
+        <div class="card-top"><span class="kind">CentraleSupélec · Integration project</span><span class="vis">Sep–Nov 2025 · team of 5</span></div>
+        <h3>Cross-crypto trading signals from limit order books</h3>
+        <p>Can Bitcoin's order book predict Ethereum's next moves? From millisecond bid/ask data, we aligned the asynchronous BTC and ETH order books, built 56 features (mid-prices, spreads, order-book imbalance, short-term volatility), measured lead-lag effects with transfer entropy, then backtested two strategies: a BTC → ETH lead-lag rule and a Random Forest classifier.</p>
+        <div class="highlight">The BTC → ETH signal is statistically significant but not exploitable after costs: the Random Forest strategy goes from +4.8% without costs to −88.6% with 0.2% fees and 1 s latency.</div>
+        <div class="tags"><span>pandas</span><span>scikit-learn</span><span>Transfer entropy</span><span>Backtesting</span></div>
+        <a class="link" href="files/limit-order-book-crypto-slides.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+      </article>
+
+    </div>
+    <details class="more">
+      <summary>More: forecasting and finance (2)</summary>
+      <div class="grid more-grid">
 
       <article class="card" data-c="hackathon">
         <div class="card-top"><span class="kind">Powerdot challenge</span><span class="vis">Private code — on request</span></div>
@@ -353,28 +416,96 @@ footer h2 { margin-bottom: 8px; }
         <a class="link" href="https://github.com/khalilb1929/MITSUI-CO_Kaggle" target="_blank" rel="noopener">View code ↗</a>
       </article>
 
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="robotics" class="cat">
+  <div class="wrap">
+    <div class="dash"></div>
+    <h2>Robotics &amp; Planning</h2>
+    <p class="section-sub">Robots built at CentraleSupélec, and path planning under uncertainty. <a class="back" href="#explore">↑ all categories</a></p>
+    <div class="grid">
+
+      <article class="card" data-c="coursework software">
+        <figure class="media"><img src="files/img/robot-base.jpg" alt="The robot's omnidirectional base: 3D-printed wheel housings, motor drivers and wiring on an acrylic plate" loading="lazy" style="object-position:center 55%"></figure>
+        <div class="card-top"><span class="kind">CentraleSupélec · Robotics project</span><span class="vis">2025–26 · team of 5</span></div>
+        <h3>Empathetic companion robot</h3>
+        <p>A companion robot for children facing social isolation: an Arduino-driven omnidirectional base, a 3D-printed body and a Raspberry Pi head with a touchscreen and an animated face. With one teammate, I built the chatbot: Whisper speech recognition, DeBERTa intent and emotion detection, BlenderBot replies reranked by a cross-encoder, then French speech. The models run on a PC linked to the robot over WebSocket.</p>
+        <div class="tags"><span>Whisper</span><span>Transformers</span><span>BlenderBot</span><span>Raspberry Pi</span><span>Arduino</span></div>
+        <a class="link" href="files/empathetic-robot-report-en.pdf" target="_blank" rel="noopener">Report (PDF, English)</a>
+      </article>
+
+      <article class="card" data-c="coursework software">
+        <figure class="media"><img src="files/img/ic-machine.jpg" alt="The assembled chip-sorting machine: XYZ gantry with stepper motors, vacuum head and Arduino wiring" loading="lazy" style="object-position:center 40%"></figure>
+        <div class="card-top"><span class="kind">LaFabrique · CentraleSupélec FabLab</span><span class="vis">Sep–Dec 2025</span></div>
+        <h3>Automated integrated-circuit sorting system</h3>
+        <p>Designed and built a machine that sorts integrated circuits from a tray of unsorted parts. An XYZ gantry built on a reused Prusa MK3S printer frame (stepper motors on TMC2209 drivers, servo-driven Z axis, vacuum pen) picks each chip and places it under a Raspberry Pi 5 camera; an OpenCV + Tesseract OCR pipeline reads the part marking, and the Raspberry Pi sends the moves to an Arduino over serial to drop the chip in its compartment.</p>
+        <div class="tags"><span>Raspberry Pi</span><span>Arduino</span><span>OpenCV</span><span>Tesseract OCR</span><span>Robotics</span></div>
+        <a class="link" href="files/ic-sorting-system-report-en.pdf" target="_blank" rel="noopener">Report (PDF, English)</a>
+      </article>
+
+      <article class="card featured" data-c="research coursework">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Grid world with obstacles: Q-learning takes the short risky path, SARSA a safer detour" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="a6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><text x="12" y="20" text-anchor="start" fill="#33402a" font-size="11" font-weight="600">Kayak in rapids as an MDP</text><rect x="12" y="30" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="28" y="30" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="44" y="30" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="60" y="30" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="76" y="30" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="92" y="30" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="108" y="30" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="124" y="30" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="140" y="30" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="156" y="30" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="172" y="30" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="188" y="30" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="204" y="30" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="220" y="30" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="12" y="46" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="28" y="46" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="44" y="46" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="60" y="46" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="76" y="46" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="92" y="46" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="108" y="46" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="124" y="46" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="140" y="46" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="156" y="46" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="172" y="46" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="188" y="46" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="204" y="46" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="220" y="46" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="12" y="62" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="28" y="62" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="44" y="62" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="60" y="62" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="76" y="62" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="92" y="62" width="16" height="16" fill="#10150d" stroke="#66734f" stroke-width="0.5"/><rect x="108" y="62" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="124" y="62" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="140" y="62" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="156" y="62" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="172" y="62" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="188" y="62" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="204" y="62" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="220" y="62" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="12" y="78" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="28" y="78" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="44" y="78" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="60" y="78" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="76" y="78" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="92" y="78" width="16" height="16" fill="#10150d" stroke="#66734f" stroke-width="0.5"/><rect x="108" y="78" width="16" height="16" fill="#10150d" stroke="#66734f" stroke-width="0.5"/><rect x="124" y="78" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="140" y="78" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="156" y="78" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="172" y="78" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="188" y="78" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="204" y="78" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="220" y="78" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="12" y="94" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="28" y="94" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="44" y="94" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="60" y="94" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="76" y="94" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="92" y="94" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="108" y="94" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="124" y="94" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="140" y="94" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="156" y="94" width="16" height="16" fill="#10150d" stroke="#66734f" stroke-width="0.5"/><rect x="172" y="94" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="188" y="94" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="204" y="94" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="220" y="94" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="12" y="110" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="28" y="110" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="44" y="110" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="60" y="110" width="16" height="16" fill="#10150d" stroke="#66734f" stroke-width="0.5"/><rect x="76" y="110" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="92" y="110" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="108" y="110" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="124" y="110" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="140" y="110" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="156" y="110" width="16" height="16" fill="#10150d" stroke="#66734f" stroke-width="0.5"/><rect x="172" y="110" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="188" y="110" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="204" y="110" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="220" y="110" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="12" y="126" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="28" y="126" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="44" y="126" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="60" y="126" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="76" y="126" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="92" y="126" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="108" y="126" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="124" y="126" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="140" y="126" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="156" y="126" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="172" y="126" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="188" y="126" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><rect x="204" y="126" width="16" height="16" fill="#e4e9d4" stroke="#66734f" stroke-width="0.5"/><rect x="220" y="126" width="16" height="16" fill="#f1f4e6" stroke="#66734f" stroke-width="0.5"/><text x="32" y="138" fill="#66734f" font-size="11">→</text><text x="80" y="138" fill="#66734f" font-size="11">→</text><text x="128" y="138" fill="#66734f" font-size="11">→</text><text x="176" y="138" fill="#66734f" font-size="11">→</text><text x="224" y="138" fill="#66734f" font-size="11">→</text><polyline points="20.0,86.0 52.0,86.0 84.0,86.0 84.0,102.0 132.0,102.0 148.0,86.0 180.0,86.0 228.0,86.0" fill="none" stroke="#10150d" stroke-width="3"/><polyline points="20.0,86.0 36.0,86.0 36.0,38.0 212.0,38.0 212.0,86.0 228.0,86.0" fill="none" stroke="#66734f" stroke-width="3" stroke-dasharray="5 3"/><rect x="12" y="78" width="16" height="16" fill="none" stroke="#10150d" stroke-width="3"/><rect x="220" y="78" width="16" height="16" fill="#10150d"/><line x1="254" y1="60" x2="276" y2="60" stroke="#10150d" stroke-width="3"/><text x="282" y="64" text-anchor="start" fill="#33402a" font-size="10">Q-learning: shortest,</text><text x="282" y="77" text-anchor="start" fill="#33402a" font-size="10">riskier path</text><line x1="254" y1="104" x2="276" y2="104" stroke="#66734f" stroke-width="3" stroke-dasharray="5 3"/><text x="282" y="108" text-anchor="start" fill="#33402a" font-size="10">SARSA: safer</text><text x="282" y="121" text-anchor="start" fill="#33402a" font-size="10">detour</text></svg></figure>
+        <div class="card-top"><span class="kind">TIPE · Lycée Louis-le-Grand</span><span class="vis">2023–24</span></div>
+        <h3>Navigating water currents with Markov decision processes</h3>
+        <p>Modelled navigation through obstacles and water currents (e.g. a kayak in rapids) as a Markov decision process with stochastic transitions. Solved it exactly with value iteration (Bellman operator), then compared Q-learning and SARSA under ε-greedy exploration and tuned their learning and exploration rates.</p>
+        <div class="highlight">Q-learning learns the shortest, riskier path; SARSA learns a safer detour away from obstacles.</div>
+        <div class="tags"><span>Python</span><span>Reinforcement learning</span><span>MDP</span><span>Q-learning</span><span>SARSA</span></div>
+        <a class="link" href="files/tipe-mdp-navigation-en.pdf" target="_blank" rel="noopener">Slides (PDF, English)</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="infra" class="cat">
+  <div class="wrap">
+    <div class="dash"></div>
+    <h2>Software &amp; Infra</h2>
+    <p class="section-sub">Pipelines, systems and verification. <a class="back" href="#explore">↑ all categories</a></p>
+    <div class="grid">
+
+      <article class="card featured" data-c="software">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Shortly architecture: k6 load through Nginx Ingress to FastAPI replicas, Redis and PostgreSQL" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><rect x="6" y="66" width="56" height="36" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="34.0" y="81.2" text-anchor="middle" fill="#10150d" font-size="11">k6</text><text x="34.0" y="94.2" text-anchor="middle" fill="#10150d" font-size="11">load</text><line x1="62" y1="84" x2="80" y2="84" stroke="#10150d" stroke-width="2" marker-end="url(#ah2)"/><rect x="84" y="66" width="66" height="36" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="117.0" y="81.2" text-anchor="middle" fill="#10150d" font-size="11">Ingress</text><text x="117.0" y="94.2" text-anchor="middle" fill="#10150d" font-size="11">Nginx</text><line x1="150" y1="84" x2="170" y2="84" stroke="#10150d" stroke-width="2" marker-end="url(#ah2)"/><rect x="174" y="34" width="112" height="100" fill="none" stroke="#10150d" stroke-width="2" stroke-dasharray="6 4"/><text x="230" y="50" text-anchor="middle" fill="#33402a" font-size="11">API replicas</text><rect x="184" y="58" width="92" height="18" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="230.0" y="70.3" text-anchor="middle" fill="#f1f4e6" font-size="10">FastAPI pod</text><rect x="184" y="82" width="92" height="18" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="230.0" y="94.3" text-anchor="middle" fill="#f1f4e6" font-size="10">FastAPI pod</text><rect x="184" y="106" width="92" height="18" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="230.0" y="118.3" text-anchor="middle" fill="#f1f4e6" font-size="10">FastAPI pod</text><line x1="286" y1="70" x2="316" y2="58" stroke="#10150d" stroke-width="2" marker-end="url(#ah2)"/><line x1="286" y1="108" x2="316" y2="120" stroke="#10150d" stroke-width="2" marker-end="url(#ah2)"/><rect x="320" y="40" width="112" height="34" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="376.0" y="54.3" text-anchor="middle" fill="#10150d" font-size="10">Redis</text><text x="376.0" y="66.3" text-anchor="middle" fill="#10150d" font-size="10">cache + rate limit</text><rect x="320" y="102" width="112" height="34" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="376.0" y="116.3" text-anchor="middle" fill="#10150d" font-size="10">PostgreSQL</text><text x="376.0" y="128.3" text-anchor="middle" fill="#10150d" font-size="10">StatefulSet + PVC</text><text x="12" y="22" font-weight="600" fill="#33402a">Multi-node Kubernetes cluster</text><text x="12" y="158" fill="#33402a" font-size="11">fault drills: pod kill · node drain · PVC delete · CPU/mem stress</text></svg></figure>
+        <div class="card-top"><span class="kind">Personal project · cloud-native systems</span><span class="vis">Oct 2026–now · Private code — on request</span></div>
+        <h3>Shortly: a distributed URL shortener on Kubernetes</h3>
+        <p>A URL shortener built to learn how a web service behaves under load and failure. A FastAPI API, a React/TypeScript frontend served by Nginx, PostgreSQL for storage and Redis for caching, deployed on a multi-node Kubernetes cluster with health probes, a StatefulSet with persistent volumes, Ingress routing and pods spread across nodes.</p>
+        <div class="highlight">Load-tested the redirect path with k6, then ran fault drills (pod kills, node drain and failure, PVC deletion, CPU/memory saturation against resource limits) to see what keeps serving, what recovers on its own and what loses data.</div>
+        <div class="tags"><span>Kubernetes</span><span>Docker</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Redis</span><span>Nginx</span><span>k6</span></div>
+      </article>
+
+
+      <article class="card" data-c="research software">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Pipeline: STAC query, filtering, resampling to a 10 m grid, dataset" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><rect x="8" y="60" width="80" height="46" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="48.0" y="80.2" text-anchor="middle" fill="#10150d" font-size="11">Copernicus</text><text x="48.0" y="93.2" text-anchor="middle" fill="#10150d" font-size="11">STAC API</text><line x1="88" y1="83" x2="104" y2="83" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><rect x="108" y="60" width="96" height="46" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="156.0" y="74.3" text-anchor="middle" fill="#10150d" font-size="10">filter: clouds,</text><text x="156.0" y="86.3" text-anchor="middle" fill="#10150d" font-size="10">coverage,</text><text x="156.0" y="98.3" text-anchor="middle" fill="#10150d" font-size="10">13 bands</text><line x1="204" y1="83" x2="220" y2="83" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><rect x="224" y="60" width="92" height="46" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="270.0" y="80.3" text-anchor="middle" fill="#10150d" font-size="10">resample to</text><text x="270.0" y="92.3" text-anchor="middle" fill="#10150d" font-size="10">10 m UTM grid</text><line x1="316" y1="83" x2="332" y2="83" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><rect x="336" y="60" width="96" height="46" fill="#10150d" stroke="#10150d" stroke-width="2"/><text x="384.0" y="80.2" text-anchor="middle" fill="#f1f4e6" font-size="11">time-series</text><text x="384.0" y="93.2" text-anchor="middle" fill="#f1f4e6" font-size="11">dataset</text><line x1="156" y1="106" x2="156" y2="128" stroke="#10150d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah)"/><rect x="108" y="130" width="96" height="28" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="156.0" y="147.3" text-anchor="middle" fill="#10150d" font-size="10">rejection log</text><text x="12" y="30" font-weight="600" fill="#33402a">Sentinel-2 L1C, any point on Earth</text></svg></figure>
+        <div class="card-top"><span class="kind">Research · with Prof. Diego Valsesia (PoliTo)</span><span class="vis">Sep 2026–now · Public · MIT</span></div>
+        <h3>Database-Sentinel: a multispectral dataset for satellite image compression</h3>
+        <p>A large-scale multispectral Sentinel-2 dataset to train autoencoders for onboard image compression. The pipeline builds a Sentinel-2 L1C time series for any point on Earth: it queries the Copernicus STAC API, filters images (clouds, coverage, quality of all 13 bands) and resamples them onto a 10 m UTM grid, logging why each image is rejected.</p>
+        <div class="highlight">Comes with tests, a dataset datasheet and a site-selection bias analysis (WorldStrat).</div>
+        <div class="tags"><span>Python</span><span>STAC</span><span>rasterio</span><span>Copernicus</span></div>
+        <a class="link" href="https://github.com/khalilb1929/Database-Sentinel-" target="_blank" rel="noopener">View code ↗</a>
+      </article>
+
+      <article class="card" data-c="coursework software">
+        <figure class="media media-svg"><svg viewBox="0 0 440 170" role="img" aria-label="Network traces between two hosts, and pods on a Kubernetes cluster" font-family="IBM Plex Mono, monospace" font-size="11"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10150d"/></marker></defs><text x="12" y="20" font-weight="600" fill="#33402a">Capture · diagnose · deploy</text><rect x="12" y="40" width="74" height="34" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="49.0" y="60.7" text-anchor="middle" fill="#10150d" font-size="11">host A</text><rect x="12" y="110" width="74" height="34" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="49.0" y="130.7" text-anchor="middle" fill="#10150d" font-size="11">host B</text><line x1="49" y1="74" x2="49" y2="110" stroke="#10150d" stroke-width="2" stroke-dasharray="4 3"/><text x="56" y="96" fill="#33402a" font-size="10">TCP/UDP</text><rect x="120" y="70" width="92" height="40" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="166.0" y="87.3" text-anchor="middle" fill="#10150d" font-size="10">Wireshark</text><text x="166.0" y="99.3" text-anchor="middle" fill="#10150d" font-size="10">monitor mode</text><line x1="86" y1="57" x2="118" y2="80" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><line x1="86" y1="127" x2="118" y2="102" stroke="#10150d" stroke-width="2" marker-end="url(#ah)"/><rect x="236" y="34" width="196" height="122" fill="none" stroke="#10150d" stroke-width="2" stroke-dasharray="6 4"/><text x="244" y="50" fill="#33402a" font-size="10">Kubernetes · CrownLabs VMs</text><rect x="246" y="62" width="54" height="82" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="273.0" y="106.3" text-anchor="middle" fill="#10150d" font-size="10"></text><text x="273" y="76" text-anchor="middle" fill="#10150d" font-size="10">node</text><rect x="256" y="86" width="34" height="18" fill="#10150d"/><text x="273" y="99" text-anchor="middle" fill="#f1f4e6" font-size="9">pod</text><rect x="256" y="112" width="34" height="18" fill="#10150d"/><text x="273" y="125" text-anchor="middle" fill="#f1f4e6" font-size="9">pod</text><rect x="308" y="62" width="54" height="82" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="335.0" y="106.3" text-anchor="middle" fill="#10150d" font-size="10"></text><text x="335" y="76" text-anchor="middle" fill="#10150d" font-size="10">node</text><rect x="318" y="86" width="34" height="18" fill="#10150d"/><text x="335" y="99" text-anchor="middle" fill="#f1f4e6" font-size="9">pod</text><rect x="318" y="112" width="34" height="18" fill="#10150d"/><text x="335" y="125" text-anchor="middle" fill="#f1f4e6" font-size="9">pod</text><rect x="370" y="62" width="54" height="82" fill="#f1f4e6" stroke="#10150d" stroke-width="2"/><text x="397.0" y="106.3" text-anchor="middle" fill="#10150d" font-size="10"></text><text x="397" y="76" text-anchor="middle" fill="#10150d" font-size="10">node</text><rect x="380" y="86" width="34" height="18" fill="#10150d"/><text x="397" y="99" text-anchor="middle" fill="#f1f4e6" font-size="9">pod</text><rect x="380" y="112" width="34" height="18" fill="#10150d"/><text x="397" y="125" text-anchor="middle" fill="#f1f4e6" font-size="9">pod</text></svg></figure>
+        <div class="card-top"><span class="kind">Politecnico di Torino · Mobile &amp; Sensor Networks</span><span class="vis">Spring 2026 · labs</span></div>
+        <h3>Linux network labs: Wi-Fi, Bluetooth, TCP/UDP and Kubernetes</h3>
+        <p>Hands-on labs on Linux. Scanned Wi-Fi and Bluetooth surroundings from the command line (ip, iw, traceroute, bluez) and wrote Python scripts to parse the logs and track signal quality per access point and channel. Captured 802.11 traffic in monitor mode with Wireshark and tshark and exported trace fields for analysis. Ran TCP and UDP exchanges between two hosts and deployed services on a Kubernetes cluster of remote CrownLabs virtual machines over SSH.</p>
+        <div class="highlight">Read real failures in the traces: resets on a closed port, packet loss, duplicate ACKs, out-of-order segments and retransmissions; then stress-tested a pod before and after capping its CPU.</div>
+        <div class="tags"><span>Linux</span><span>Wireshark</span><span>tshark</span><span>TCP/UDP</span><span>Kubernetes</span><span>Python</span></div>
+      </article>
+
+    </div>
+    <details class="more">
+      <summary>More: tools and formal methods (4)</summary>
+      <div class="grid more-grid">
+
       <article class="card" data-c="software">
         <div class="card-top"><span class="kind">Finance</span><span class="vis">Public</span></div>
         <h3>Volatility Trading Dashboard</h3>
         <p>Desktop dashboard on Yahoo Finance data: price charts with technical indicators (RSI, MACD, Bollinger Bands) and a machine-learning model that forecasts short-term volatility from past market data.</p>
         <div class="tags"><span>Python</span><span>scikit-learn</span><span>TA-Lib</span><span>Tkinter</span></div>
         <a class="link" href="https://github.com/khalilb1929/Volatility-Trading-Dashboard-" target="_blank" rel="noopener">View code ↗</a>
-      </article>
-
-      <article class="card" data-c="coursework software">
-        <div class="card-top"><span class="kind">CentraleSupélec · Robotics project</span><span class="vis">2025–26 · team of 5</span></div>
-        <h3>Empathetic companion robot</h3>
-        <p>A companion robot for children facing social isolation: an omnidirectional wheeled base driven by an Arduino, a laser-cut and 3D-printed body, and a head with a touchscreen, microphone and speakers on a Raspberry Pi, showing an animated face that talks and reacts to emotions. My part, with one teammate, was the chatbot, built from an open-source empathetic chatbot: Whisper speech recognition, DeBERTa intent and emotion detection, BERT named entities, BlenderBot candidate replies reranked by a cross-encoder, then translation to French and speech. The models run on a PC that talks to the robot over WebSocket, as the Raspberry Pi 3 was too weak to host them.</p>
-        <div class="tags"><span>Whisper</span><span>Transformers</span><span>BlenderBot</span><span>Raspberry Pi</span><span>Arduino</span></div>
-        <a class="link" href="files/empathetic-robot-report-en.pdf" target="_blank" rel="noopener">Report (PDF, English)</a>
-      </article>
-
-      <article class="card" data-c="coursework software">
-        <div class="card-top"><span class="kind">LaFabrique · CentraleSupélec FabLab</span><span class="vis">Sep–Dec 2025</span></div>
-        <h3>Automated integrated-circuit sorting system</h3>
-        <p>Designed and built a machine that sorts integrated circuits from a tray of unsorted parts. An XYZ gantry built on a reused Prusa MK3S printer frame (stepper motors on TMC2209 drivers, servo-driven Z axis, vacuum pen) picks each chip and places it under a Raspberry Pi 5 camera; an OpenCV + Tesseract OCR pipeline reads the part marking, and the Raspberry Pi sends the moves to an Arduino over serial to drop the chip in its compartment.</p>
-        <div class="tags"><span>Raspberry Pi</span><span>Arduino</span><span>OpenCV</span><span>Tesseract OCR</span><span>Robotics</span></div>
-        <a class="link" href="files/ic-sorting-system-report-en.pdf" target="_blank" rel="noopener">Report (PDF, English)</a>
       </article>
 
       <article class="card" data-c="coursework software">
@@ -398,25 +529,8 @@ footer h2 { margin-bottom: 8px; }
         <div class="tags"><span>SUMO</span><span>Traffic modelling</span><span>Simulation</span></div>
       </article>
 
-      <article class="card" data-c="coursework">
-        <div class="card-top"><span class="kind">CentraleSupélec · Integration project</span><span class="vis">Sep–Nov 2025 · team of 5</span></div>
-        <h3>Cross-crypto trading signals from limit order books</h3>
-        <p>Can Bitcoin's order book predict Ethereum's next moves? From millisecond bid/ask data, we aligned the asynchronous BTC and ETH order books, built 56 features (mid-prices, spreads, order-book imbalance, short-term volatility), measured lead-lag effects with transfer entropy, then backtested two strategies: a BTC → ETH lead-lag rule and a Random Forest classifier.</p>
-        <div class="highlight">The BTC → ETH signal is statistically significant but not exploitable after costs: the Random Forest strategy goes from +4.8% without costs to −88.6% with 0.2% fees and 1 s latency.</div>
-        <div class="tags"><span>pandas</span><span>scikit-learn</span><span>Transfer entropy</span><span>Backtesting</span></div>
-        <a class="link" href="files/limit-order-book-crypto-slides.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
-      </article>
-
-      <article class="card" data-c="research coursework">
-        <div class="card-top"><span class="kind">TIPE · Lycée Louis-le-Grand</span><span class="vis">2023–24</span></div>
-        <h3>Navigating water currents with Markov decision processes</h3>
-        <p>Modelled navigation through obstacles and water currents (e.g. a kayak in rapids) as a Markov decision process with stochastic transitions. Solved it exactly with value iteration (Bellman operator), then compared Q-learning and SARSA under ε-greedy exploration and tuned their learning and exploration rates.</p>
-        <div class="highlight">Q-learning learns the shortest, riskier path; SARSA learns a safer detour away from obstacles.</div>
-        <div class="tags"><span>Python</span><span>Reinforcement learning</span><span>MDP</span><span>Q-learning</span><span>SARSA</span></div>
-        <a class="link" href="files/tipe-mdp-navigation-en.pdf" target="_blank" rel="noopener">Slides (PDF, English)</a>
-      </article>
-
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -444,14 +558,31 @@ footer h2 { margin-bottom: 8px; }
 </div>
 
 <script>
-  // Filtres
-  const buttons = document.querySelectorAll('.filters button');
-  const cards = document.querySelectorAll('#grid .card');
-  buttons.forEach(b => b.addEventListener('click', () => {
-    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
-    const f = b.dataset.f;
-    cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.c.split(' ').includes(f); });
-  }));
+  // Catégories : un clic sur une tuile affiche ses projets
+  const tiles = [...document.querySelectorAll('.tile')];
+  const cats = [...document.querySelectorAll('section.cat')];
+  function openCat(id, scroll) {
+    if (!cats.some(c => c.id === id)) return;
+    cats.forEach(c => c.classList.toggle('open', c.id === id));
+    tiles.forEach(t => {
+      const on = t.getAttribute('href') === '#' + id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-expanded', on);
+    });
+    if (scroll) document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  tiles.forEach(t => t.setAttribute('aria-expanded', 'false'));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (cats.some(c => c.id === id)) {
+      e.preventDefault();
+      history.replaceState(null, '', '#' + id);
+      openCat(id, true);
+    }
+  });
+  if (location.hash) openCat(location.hash.slice(1), true);
 
   // Petit compagnon en pixel art, dessiné à partir d'une grille
   const sprite = [
@@ -494,7 +625,7 @@ footer h2 { margin-bottom: 8px; }
   const lines = [
     "Hi! I'm Khalil's little buddy.",
     'Psst… start with vit2snn ↓',
-    'Try the filters up there!',
+    'Pick a category up there!',
     'Hiring? Contact is at the bottom.',
     'Have a nice day ♥'
   ];
@@ -513,7 +644,7 @@ footer h2 { margin-bottom: 8px; }
   });
   btn.addEventListener('animationend', e => { if (e.animationName === 'hop') btn.classList.remove('hop'); });
   setTimeout(() => say(lines[n++]), 1200);
-  buttons.forEach(b => b.addEventListener('click', () =>
-    say(b.dataset.f === 'all' ? 'Everything, nice!' : b.textContent + ' it is!', 2200)));</script>
+  document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () =>
+    say(t.querySelector('h3').textContent + ' it is!', 2200)));</script>
 </body>
 </html>
